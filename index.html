@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For Jedidiah ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #ff758c, #ff7eb3);
+            color: white;
+        }
+
+        h1 {
+            margin-top: 120px;
+            font-size: 35px;
+            text-shadow: 2px 2px 8px black;
+        }
+
+        button {
+            font-size: 22px;
+            padding: 12px 25px;
+            margin: 20px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #yesBtn {
+            background-color: #ff1744;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #444;
+            color: white;
+            position: absolute;
+        }
+
+        .rose {
+            position: fixed;
+            top: -50px;
+            font-size: 24px;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+            }
+        }
+
+        .heart {
+            position: fixed;
+            font-size: 30px;
+            animation: explode 1s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(3); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>
+        Jedidiah Solomon ❤️<br><br>
+        You are the most beautiful blessing in my life 🌹<br><br>
+        Will you be mine forever?
+    </h1>
+
+    <button id="yesBtn" onclick="yesClicked()">Yes My Love 💖</button>
+    <button id="noBtn" onmouseover="growYes()">No 😢</button>
+
+    <!-- Romantic Background Music -->
+    <audio id="bgMusic" autoplay loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        let yesSize = 22;
+
+        function growYes() {
+            yesSize += 8;
+            document.getElementById("yesBtn").style.fontSize = yesSize + "px";
+
+            let x = Math.random() * (window.innerWidth - 100);
+            let y = Math.random() * (window.innerHeight - 50);
+
+            document.getElementById("noBtn").style.left = x + "px";
+            document.getElementById("noBtn").style.top = y + "px";
+        }
+
+        function yesClicked() {
+            document.body.innerHTML = `
+                <h1 style="margin-top:200px;">
+                    You made me the happiest man alive 😍❤️<br><br>
+                    I love you forever, Jedidiah Solomon 🌹💍
+                </h1>
+            `;
+
+            // Heart explosion
+            for (let i = 0; i < 50; i++) {
+                let heart = document.createElement("div");
+                heart.innerHTML = "❤️";
+                heart.classList.add("heart");
+                heart.style.left = Math.random() * window.innerWidth + "px";
+                heart.style.top = Math.random() * window.innerHeight + "px";
+                document.body.appendChild(heart);
+            }
+        }
+
+        // Falling roses
+        function createRose() {
+            let rose = document.createElement("div");
+            rose.innerHTML = "🌹";
+            rose.classList.add("rose");
+            rose.style.left = Math.random() * window.innerWidth + "px";
+            rose.style.animationDuration = (3 + Math.random() * 5) + "s";
+            document.body.appendChild(rose);
+
+            setTimeout(() => {
+                rose.remove();
+            }, 8000);
+        }
+
+        setInterval(createRose, 300);
+    </script>
+
+</body>
+</html>
